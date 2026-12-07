@@ -548,11 +548,7 @@ footer a:hover{text-decoration:underline}
 @keyframes cmBounceIn{0%{opacity:0;transform:scale(.7) translateY(14px)}60%{opacity:1;transform:scale(1.04) translateY(-3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .cm-new{animation:cmBounceIn .55s cubic-bezier(.34,1.56,.64,1)}
 
-/* ===== ヒーロー Ken Burns（常時ゆっくりズーム） ===== */
-@keyframes heroKenBurns1{0%{transform:scale(1)}100%{transform:scale(1.08)}}
-@keyframes heroKenBurns2{0%{transform:scale(1.1)}100%{transform:scale(1.22)}}
-#hero-video{animation:heroKenBurns1 24s ease-in-out infinite alternate}
-#hero-video-blur{animation:heroKenBurns2 24s ease-in-out infinite alternate}
+/* ===== ヒーロー Ken Burns は廃止（2026-12-07 背景が揺れて見えるため。動画自体に動きがあるので不要） ===== */
 
 /* ===== スクロール進捗率(%)表示 ===== */
 #sp-pct{position:fixed;top:14px;left:16px;z-index:9999;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;pointer-events:none;letter-spacing:.5px}
