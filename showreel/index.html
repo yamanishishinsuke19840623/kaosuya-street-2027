@@ -69,7 +69,7 @@ function loadImages() {
   })));
 }
 async function loadFonts() {
-  const jp = 'カオスやストリート音楽マルシェ地域交流来場者の歩み名目標第回日間各下関安岡地区公園協賛企業募集中応募締切年実績以降は×→・〜';
+  const jp = 'カオスやストリート音楽マルシェ地域交流来場者の歩み名目標第回日間各下関安岡地区公園開催土駅から徒歩分駐車場無料年実績以降は×→・〜';
   await Promise.all([
     document.fonts.load('900 100px "Noto Sans JP"', jp),
     document.fonts.load('700 100px "Noto Sans JP"', jp),
@@ -493,7 +493,7 @@ function s6(lt) {
   }
 }
 
-/* 08 SPONSOR CALL : ロゴ + 泡のバースト */
+/* 08 INFORMATION : ロゴ + 泡のバースト */
 function s7(lt) {
   const g = ctx.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, C.paper); g.addColorStop(1, '#DDF3C6');
@@ -522,26 +522,26 @@ function s7(lt) {
     ctx.save(); ctx.globalAlpha = p; ctx.translate((1 - p) * 80, 0); fn(); ctx.restore();
   };
   const X = 1010;
-  item(B * .75, () => text('協賛企業', X, 300, 110, JP, C.deep, { weight: 900, align: 'left' }));
+  item(B * .75, () => text('2027年　第8回 開催！', X, 236, 62, JP, C.deep, { weight: 900, align: 'left' }));
   item(B * 1.0, () => {
     const hp = outExpo(seg(lt, B * 1.2, B * 1.2 + .3));
-    ctx.fillStyle = C.lime; ctx.fillRect(X - 6, 488, (measure('募集中', 160, JP, 900) + 12) * hp, 34);
-    text('募集中', X, 440, 160, JP, C.green, { weight: 900, align: 'left' });
+    ctx.fillStyle = C.lime; ctx.fillRect(X - 6, 496, (measure('3.13 – 3.14', 200, AN, '') + 12) * hp, 34);
+    text('3.13 – 3.14', X, 415, 200, AN, C.green, { align: 'left' });
   });
   item(B * 1.6, () => {
-    ctx.fillStyle = C.deep; ctx.beginPath(); ctx.roundRect(X, 600, 640, 96, 48); ctx.fill();
-    text('応募締切  2026.11.15', X + 320, 650, 46, JP, C.white, { weight: 900 });
+    ctx.fillStyle = C.deep; ctx.beginPath(); ctx.roundRect(X, 578, 640, 96, 48); ctx.fill();
+    text('土・日  10:00–16:00', X + 320, 628, 50, JP, C.white, { weight: 900 });
   });
-  item(B * 2.1, () => text('2027.3.13 SAT – 3.14 SUN', X, 770, 56, AN, C.ink, { align: 'left', ls: 4 }));
-  item(B * 2.3, () => text('下関 安岡地区公園　10:00–16:00', X, 840, 38, JP, C.ink, { weight: 700, align: 'left', alpha: .85 }));
-  item(B * 2.6, () => text('kaosuya.yamanisi.co.jp', X, 920, 34, MO, C.blue, { weight: 700, align: 'left', ls: 2 }));
+  item(B * 2.1, () => text('下関 安岡地区公園', X, 750, 66, JP, C.ink, { weight: 900, align: 'left' }));
+  item(B * 2.3, () => text('安岡駅から徒歩15分・駐車場あり（無料）', X, 834, 36, JP, C.ink, { weight: 700, align: 'left', alpha: .85 }));
+  item(B * 2.6, () => text('kaosuya.yamanisi.co.jp', X, 915, 38, MO, C.blue, { weight: 700, align: 'left', ls: 2 }));
   // ドロップ直後の白フラッシュ
   const fl = 1 - outCubic(seg(lt, 0, .4));
   if (fl > 0) { ctx.fillStyle = 'rgba(255,255,255,' + fl + ')'; ctx.fillRect(-60, -60, W + 120, H + 120); }
 }
 
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7];
-const LABELS = ['INTRO', 'TITLE', 'SCENES', 'GROWTH', 'TARGET', 'EDITION 8', 'DATE / VENUE', 'SPONSOR CALL'];
+const LABELS = ['INTRO', 'TITLE', 'SCENES', 'GROWTH', 'TARGET', 'EDITION 8', 'DATE / VENUE', 'INFORMATION'];
 
 /* ---------- transitions / post ---------- */
 function streaks(t) {
