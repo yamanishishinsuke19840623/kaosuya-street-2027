@@ -833,6 +833,24 @@ html:not(.fest-stop) #cfc{display:block!important}
 html.fest-stop :is(.ks-eq i,.fest-wave path,.s-title.fade-in.visible,.cd-num.flip),html.fest-stop #hero .ks-free{animation:none!important}
 html.fest-stop .ks-eq i:nth-child(odd){height:56%}
 @media(prefers-reduced-motion:reduce){.ks-final:before{transform:none}}
+</style><style id="festival-days">
+#hero .h-maincopy .ks-call{display:block;margin:8px auto 0;font:900 clamp(32px,8vw,62px)/1.24 'Noto Sans JP',sans-serif;letter-spacing:-.035em;color:white;text-shadow:0 3px 12px #112618b0}
+.ks-daylinks{display:flex;gap:10px;margin:0 auto 24px;max-width:680px}
+.ks-daylinks a{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;background:#096a3b;color:white;text-decoration:none;font:900 clamp(14px,4vw,20px)/1.1 'Noto Sans JP',sans-serif;padding:16px 4px;border-radius:6px;box-shadow:0 4px 0 #123929}
+.ks-daylinks a+a{background:#006ca5;box-shadow:0 4px 0 #083852}
+.ks-daylinks a:after{content:'↓';color:#ffea59}
+.ks-daylinks a:hover{transform:translateY(-2px)}
+.tt-day{scroll-margin-top:84px}.tt-day:target .ks-bill{outline:4px solid #ffd91f;outline-offset:3px}.tt-day:target h3{text-decoration:underline;text-decoration-color:#ffd91f;text-underline-offset:5px}
+.ks-bill{margin:0;position:relative;overflow:hidden;isolation:isolate;background:#103828}
+.ks-bill:after{position:absolute;inset:0;content:'';background:linear-gradient(155deg,#00352977,transparent 55%,#031c16aa);pointer-events:none}
+.ks-bill .ks-d{position:absolute;z-index:1;top:10%;left:5%;display:grid;justify-items:start;transform:rotate(-5deg);font:900 clamp(33px,6vw,70px)/1 'Arial Black',Arial,sans-serif;color:white;text-shadow:0 2px 12px #001b17a1}
+.ks-d small{background:#ffdf35;color:#0a382c;padding:5px 10px;letter-spacing:.06em;font:900 14px/1 Arial,sans-serif;text-shadow:none;margin-bottom:5px}
+.ks-bill .ks-city{position:absolute;z-index:1;right:4%;bottom:8%;color:white;font:900 12px/1 Arial,sans-serif;letter-spacing:.12em;text-shadow:0 1px 5px #001}
+.tt-day .ks-bill img{transition:transform .6s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html:not(.fest-stop) .ks-bill:hover img{transform:scale(1.04)}}
+#marche .fest-show:after{content:'YASUOKA  /  MARCHÉ';position:absolute;top:14px;left:12px;transform:rotate(-3deg);padding:8px 13px;background:#ffde35;color:#10382c;font:900 clamp(13px,2vw,21px)/1 Arial,sans-serif;letter-spacing:.04em;pointer-events:none}
+#marche .shop-filters button.on{background:#10382c!important;color:#ffed59!important;border-color:#10382c!important}
+#marche .shop-filters button:focus-visible,.ks-daylinks a:focus-visible{outline:3px solid #097eae;outline-offset:5px}
 </style></head>
 <body>
 
@@ -924,7 +942,7 @@ html.fest-stop .ks-eq i:nth-child(odd){height:56%}
   <div class="festival-mark"><img src="photos/logo-white.webp" id="h-logo" width="900" height="795" alt="カオスやストリート MUSIC FESTIVAL 2027"><img class="music-note" aria-hidden="true" alt="" src="photos/logo-white.webp"></div>
   <img src="photos/date-2027.svg" class="h-bigdate" alt="2027年3月13日（土）・14日（日）">
   <p class="h-facts"><b>10:00–16:00</b><span>雨天決行・駐車場あり（無料）</span><span class="ks-free"><small>FREE ENTRY!</small>入場無料</span></p>
-  <h1 class="h-maincopy">やってみたいが、鳴りだす春。</h1>
+  <h1 class="h-maincopy">やってみたいが、鳴りだす春。<span class="ks-call">安岡で、会おう。</span></h1>
   <p class="h-place">下関市安岡地区公園（通称 旧中グラウンド）　<br class="sp">JR安岡駅から徒歩15分</p>
   <div class="h-cta">
     <a href="#lineup" class="pb pb-y">タイムテーブル</a>
@@ -961,8 +979,8 @@ html.fest-stop .ks-eq i:nth-child(odd){height:56%}
 <div class="s-label fade-in"><div class="s-label-line"></div><span class="s-label-text" style="color:var(--org)">Lineup</span></div>
 <div class="ks-head" aria-hidden="true"><span class="ks-tag">MUSIC</span><span class="ks-eq"><i style="animation-duration:552ms;animation-delay:-0ms"></i><i style="animation-duration:830ms;animation-delay:-181ms"></i><i style="animation-duration:381ms;animation-delay:-362ms"></i><i style="animation-duration:714ms;animation-delay:-543ms"></i><i style="animation-duration:439ms;animation-delay:-724ms"></i><i style="animation-duration:890ms;animation-delay:-905ms"></i><i style="animation-duration:650ms;animation-delay:-1086ms"></i><i style="animation-duration:391ms;animation-delay:-1267ms"></i><i style="animation-duration:709ms;animation-delay:-1448ms"></i><i style="animation-duration:474ms;animation-delay:-1629ms"></i><i style="animation-duration:622ms;animation-delay:-1810ms"></i></span></div><h2 class="s-title fade-in">タイムテーブル 25組</h2>
 <p class="s-sub fade-in" style="text-align:center;margin-bottom:30px">保育園・小中学校・高校生バンドから、ダンス・フラ・よさこい・尺八・平家太鼓まで。ジャンルも世代も超える2日間。<br>※時間は多少前後する可能性がございます。</p>
-<div class="tt-grid fade-in">
-<div class="tt-day tt-sat"><img class="tt-ph" src="photos/stage-1.webp" width="1200" height="600" loading="lazy" alt=""><h3>3月13日（土）12組</h3><div class="tt-row"><span class="tt-time">10:00</span><span class="tt-name">みそらこども園</span><span class="tt-genre">オープニング</span></div>
+<div class="ks-daylinks"><a href="#ks-sat">3.13 土曜の出演者</a><a href="#ks-sun">3.14 日曜の出演者</a></div><div class="tt-grid fade-in">
+<div class="tt-day tt-sat" id="ks-sat"><figure class="ks-bill"><img class="tt-ph" src="photos/stage-1.webp" width="1200" height="600" loading="lazy" alt=""><span aria-hidden="true" class="ks-d"><small>DAY 01</small>3.13</span><span aria-hidden="true" class="ks-city">YASUOKA LIVE</span></figure><h3>3月13日（土）12組</h3><div class="tt-row"><span class="tt-time">10:00</span><span class="tt-name">みそらこども園</span><span class="tt-genre">オープニング</span></div>
 <div class="tt-row"><span class="tt-time">10:25</span><span class="tt-name">下関総合支援学校 ダンス部</span><span class="tt-genre">ダンス部</span></div>
 <div class="tt-row"><span class="tt-time">11:00</span><span class="tt-name">安岡小学校金管バンド</span><span class="tt-genre">金管バンド</span></div>
 <div class="tt-row"><span class="tt-time">11:40</span><span class="tt-name">ぴーちーず</span><span class="tt-genre">ダンス</span></div>
@@ -974,7 +992,7 @@ html.fest-stop .ks-eq i:nth-child(odd){height:56%}
 <div class="tt-row"><span class="tt-time">14:35</span><span class="tt-name">鶯（うぐいす）</span><span class="tt-genre">高校生バンド</span></div>
 <div class="tt-row"><span class="tt-time">15:05</span><span class="tt-name">under-rain</span><span class="tt-genre">高校生バンド</span></div>
 <div class="tt-row"><span class="tt-time">15:40</span><span class="tt-name">なまかつ+</span><span class="tt-genre">バンド</span></div></div>
-<div class="tt-day tt-sun"><img class="tt-ph" src="photos/stage-3.webp" width="1200" height="525" loading="lazy" alt="ステージに下げた段ボールの手書き文字「カオスやストリート」"><h3>3月14日（日）13組</h3><div class="tt-row"><span class="tt-time">10:00</span><span class="tt-name">サラス</span><span class="tt-genre">若者バンド</span></div>
+<div class="tt-day tt-sun" id="ks-sun"><figure class="ks-bill"><img class="tt-ph" src="photos/stage-3.webp" width="1200" height="525" loading="lazy" alt="ステージに下げた段ボールの手書き文字「カオスやストリート」"><span aria-hidden="true" class="ks-d"><small>DAY 02</small>3.14</span><span aria-hidden="true" class="ks-city">YASUOKA LIVE</span></figure><h3>3月14日（日）13組</h3><div class="tt-row"><span class="tt-time">10:00</span><span class="tt-name">サラス</span><span class="tt-genre">若者バンド</span></div>
 <div class="tt-row"><span class="tt-time">続いて</span><span class="tt-name">FRAGMENT NOVA（フラグメント ノヴァ）</span><span class="tt-genre">バンド</span></div>
 <div class="tt-row"><span class="tt-time">10:25</span><span class="tt-name">馬関連平家太鼓吉見教室</span><span class="tt-genre">平家太鼓</span></div>
 <div class="tt-row"><span class="tt-time">11:00</span><span class="tt-name">ZING STUDIO</span><span class="tt-genre">ダンス</span></div>
