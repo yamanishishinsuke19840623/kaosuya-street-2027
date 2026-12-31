@@ -768,7 +768,28 @@ body{color:var(--ink)}
   .tt-ph{height:auto}.shop-grid{gap:0 14px!important}
 }
 </style>
-</head>
+<style id="festival-motion">
+#hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:inherit;animation:festivalZoom 20s ease-in-out infinite alternate}
+@keyframes festivalZoom{to{transform:scale(1.085)}}
+#hero .festival-mark{position:relative;display:block;flex:none}
+#hero .festival-mark #h-logo{margin-bottom:0;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,42% 36%,42% 24%,50% 22%,48% 6%,61% 12%,61% 22%,57% 22%,56% 18%,53% 17%,55% 31%,51% 36%,42% 36%,0 0)}
+.festival-mark{margin-bottom:12px}
+.festival-mark .music-note{position:absolute;inset:0;width:100%;height:100%;z-index:2;clip-path:polygon(42% 36%,42% 24%,50% 22%,48% 6%,61% 12%,61% 22%,57% 22%,56% 18%,53% 17%,55% 31%,51% 36%,42% 36%);transform-origin:51% 27%;animation:festivalNote 3.6s ease-in-out infinite;pointer-events:none}
+.festival-mark::before{content:"";position:absolute;left:43%;top:6%;width:18%;height:31%;background:linear-gradient(120deg,#a3e3fa,#c7f3fe);border-radius:45%}
+@keyframes festivalNote{0%,36%,100%{transform:none}10%{transform:translateY(-2.6%) rotate(-8deg)}19%{transform:translateY(.5%) rotate(3deg)}27%{transform:translateY(-1.4%) rotate(-3deg)}}
+.fest-band{overflow:hidden;background:#ffdc39;color:#064b3b;padding:12px 0;line-height:1}
+.fest-band>div{display:flex;width:max-content;animation:festivalRoll 36s linear infinite}
+.fest-band span{white-space:nowrap;font:900 clamp(40px,6vw,102px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;padding-right:.3em}
+.fest-band em{font-style:normal;color:#00688b}
+@keyframes festivalRoll{to{transform:translateX(-50%)}}
+.fest-wave{display:block;width:100%;height:clamp(24px,4vw,70px);background:white}
+.fest-show{position:relative;height:clamp(158px,27vw,315px);overflow:hidden;border-radius:16px;margin:0 0 24px;background:#104c41}
+.fest-show img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 56%;opacity:0;animation:festivalSlide 16s linear infinite}
+@keyframes festivalSlide{0%,21%{opacity:1;transform:scale(1.025)}25%,96%{opacity:0;transform:scale(1)}100%{opacity:1;transform:scale(1.025)}}
+.fest-show button{position:absolute;bottom:10px;right:10px;color:white;background:#07382de6;border:1px solid white;border-radius:30px;font-size:13px;padding:10px 15px;cursor:pointer}
+html.fest-stop #hero::before,html.fest-stop .music-note,html.fest-stop .fest-band>div,html.fest-stop .fest-show img,.fest-show[data-paused] img{animation-play-state:paused}
+#hero{padding-bottom:68px!important}#hero>.ks-pause{bottom:12px!important}
+</style></head>
 <body>
 
 <!-- ローディング -->
@@ -855,8 +876,8 @@ body{color:var(--ink)}
 <div class="ks-motion" aria-hidden="true" data-mode="wave"><span><b style="--x:0em;--y:0em;--r:-9deg;--delay:-0s">K</b><b style="--x:0.28em;--y:0.545em;--r:12deg;--delay:-0.78s">A</b><b style="--x:0.03em;--y:1.09em;--r:-12deg;--delay:-1.56s">O</b></span><span><b style="--x:0.32em;--y:0em;--r:12deg;--delay:-0.32s">S</b><b style="--x:-0.04em;--y:0.545em;--r:-13deg;--delay:-1.1s">U</b><b style="--x:0.31em;--y:1.09em;--r:11deg;--delay:-1.8800000000000001s">Y</b><b style="--x:0.03em;--y:1.6350000000000002em;--r:-8deg;--delay:-2.6599999999999997s">A</b></span></div>
 <style>.ks-pause{position:absolute;right:14px;bottom:14px;background:#07382dcc;color:white;border:1px solid #fff9;z-index:3;font:14px system-ui;padding:10px 16px;border-radius:30px;cursor:pointer}</style>
 <button class="ks-pause">動きを止める</button>
-<script>(()=>{const btn=document.querySelector('.ks-pause'),box=document.querySelector('.ks-motion');function stop(v){box.toggleAttribute('data-stop',v);btn.textContent=v?'動かす':'動きを止める'}stop(matchMedia('(prefers-reduced-motion: reduce)').matches);btn.onclick=()=>{box.setAttribute('data-play','');stop(!box.hasAttribute('data-stop'))}})()</script>
-  <img src="photos/logo-white.webp" id="h-logo" width="900" height="795" alt="カオスやストリート MUSIC FESTIVAL 2027">
+<script>(()=>{const btn=document.querySelector('.ks-pause'),box=document.querySelector('.ks-motion');function stop(v){document.documentElement.classList.toggle('fest-stop',v);box.toggleAttribute('data-stop',v);btn.textContent=v?'動かす':'動きを止める'}stop(matchMedia('(prefers-reduced-motion: reduce)').matches);btn.onclick=()=>{box.setAttribute('data-play','');stop(!box.hasAttribute('data-stop'))}})()</script>
+  <div class="festival-mark"><img src="photos/logo-white.webp" id="h-logo" width="900" height="795" alt="カオスやストリート MUSIC FESTIVAL 2027"><img class="music-note" aria-hidden="true" alt="" src="photos/logo-white.webp"></div>
   <img src="photos/date-2027.svg" class="h-bigdate" alt="2027年3月13日（土）・14日（日）">
   <p class="h-facts"><b>10:00–16:00</b><span>雨天決行・入場無料・駐車場あり（無料）</span></p>
   <h1 class="h-maincopy">やってみたいが、鳴りだす春。</h1>
@@ -876,7 +897,7 @@ body{color:var(--ink)}
 </section>
 
 <!-- ===== 見どころ（会場の写真） ===== -->
-<section id="pop">
+<div class="fest-band" aria-hidden="true"><div><span>MUSIC ● <em>FOOD</em> ● DANCE ● <em>KAOSUYA STREET</em> ● </span><span>MUSIC ● <em>FOOD</em> ● DANCE ● <em>KAOSUYA STREET</em> ● </span></div></div><section id="pop">
   <img class="pop-sign" src="photos/sign.webp" width="1920" height="301" alt="会場に立つ、段ボールに手書きした「カオスやストリート」の看板">
   <div class="ctr">
   <h2>2日間、公園でできること</h2>
@@ -891,7 +912,7 @@ body{color:var(--ink)}
 </section>
 
 <!-- ===== LINEUP (IMPROVED) ===== -->
-<section id="lineup" style="padding:90px 24px;background:var(--dark2)">
+<svg class="fest-wave" aria-hidden="true" viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="#82d4f6" d="M0 20 Q180 -16 360 20 T720 20 T1080 20 T1440 20 V51 Q1260 88 1080 51 T720 51 T360 51 T0 51Z"/></svg><section id="lineup" style="padding:90px 24px;background:var(--dark2)">
 <div class="ctr">
 <div class="s-label fade-in"><div class="s-label-line"></div><span class="s-label-text" style="color:var(--org)">Lineup</span></div>
 <h2 class="s-title fade-in">タイムテーブル 25組</h2>
@@ -928,12 +949,13 @@ body{color:var(--ink)}
 </section>
 
 <!-- ===== MARCHE (IMPROVED) ===== -->
-<section id="marche" style="padding:90px 24px">
+<svg class="fest-wave" aria-hidden="true" viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="#b3d735" d="M0 20 Q180 -16 360 20 T720 20 T1080 20 T1440 20 V51 Q1260 88 1080 51 T720 51 T360 51 T0 51Z"/></svg><section id="marche" style="padding:90px 24px">
 <div class="ctr">
 <div class="s-label fade-in"><div class="s-label-line"></div><span class="s-label-text" style="color:var(--org)">Marché</span></div>
 <h2 class="s-title fade-in">マルシェ 55店</h2>
 <p class="s-sub fade-in" style="text-align:center;margin-bottom:26px">ふぐのキッチンカーから韓国・沖縄・ベトナムグルメ、地元PTAや大学のブース、ハンドメイドまで。土曜のみ・日曜のみのお店もあるので、両日チェックしてください。</p>
-<div class="shop-filters fade-in">
+<div class="fest-show" role="group" aria-label="過去のマルシェと会場の様子"><img loading="lazy" src="photos/marche.webp" alt="" style="animation-delay:0s"><img loading="lazy" src="photos/gallery5.jpg" alt="" style="animation-delay:-12s"><img loading="lazy" src="photos/LINE_ALBUM_2024310_240311_95.jpg" alt="" style="animation-delay:-8s"><img loading="lazy" src="photos/LINE_ALBUM_2024310_240311_126.jpg" alt="" style="animation-delay:-4s"><button type="button">写真を停止</button></div>
+<script>(()=>{const b=document.querySelector('.fest-show button'),el=b.parentElement,root=document.documentElement;function sync(){const off=root.classList.contains('fest-stop');b.hidden=off;b.textContent=el.hasAttribute('data-paused')?'写真を再生':'写真を停止'}b.onclick=()=>{el.toggleAttribute('data-paused');sync()};new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});sync()})()</script><div class="shop-filters fade-in">
 <button class="on" onclick="fltShop(this,'all')">すべて (55)</button>
 <button onclick="fltShop(this,'sat')">土曜に出る店</button>
 <button onclick="fltShop(this,'sun')">日曜に出る店</button>
@@ -1005,7 +1027,7 @@ body{color:var(--ink)}
 </section>
 
 <!-- ===== ACCESS ===== -->
-<section id="access" style="padding:90px 24px;background:linear-gradient(rgba(13,13,26,.88),rgba(13,13,26,.94)),url('photos/gallery2.jpg') center/cover no-repeat">
+<svg class="fest-wave" aria-hidden="true" viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="#ffdc39" d="M0 20 Q180 -16 360 20 T720 20 T1080 20 T1440 20 V51 Q1260 88 1080 51 T720 51 T360 51 T0 51Z"/></svg><section id="access" style="padding:90px 24px;background:linear-gradient(rgba(13,13,26,.88),rgba(13,13,26,.94)),url('photos/gallery2.jpg') center/cover no-repeat">
   <div class="ctr">
     <div class="s-label fade-in" style="justify-content:center"><div class="s-label-line"></div><span class="s-label-text" style="color:var(--org)">Access</span><div class="s-label-line"></div></div>
     <h2 class="s-title s-title-c fade-in" style="color:#fff">会場マップ・アクセス</h2>
