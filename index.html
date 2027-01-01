@@ -2741,5 +2741,105 @@ box.querySelector('a').href='#'+r.id}
 box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i?1:-1));show(0)
 })
 </script>
+<style>
+.s6light{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:2!important;mix-blend-mode:screen}
+.s6light:before,.s6light:after{content:"";position:absolute;bottom:-10%;left:4%;height:130%;width:38%;clip-path:polygon(45% 100%,55% 100%,100% 0,0 0);background:linear-gradient(0deg,#88eaff95,transparent 96%);transform-origin:50% 100%;animation:s6beam 8s ease-in-out infinite alternate}
+.s6light:after{left:59%;background:linear-gradient(0deg,#c5ff566e,transparent);animation-direction:alternate-reverse}
+@keyframes s6beam{from{transform:rotate(-24deg)}to{transform:rotate(30deg)}}
+.s6light i{position:absolute;background:#fff9cf;width:4px;height:4px;box-shadow:0 0 8px 2px #ffef99;border-radius:50%;animation:s6light 6s infinite alternate}
+@keyframes s6light{from{opacity:.05}to{transform:translate(24px,-66px);opacity:.9}}
+.s6band{display:flex;align-items:center;justify-content:space-around;margin:24px auto 12px;max-width:760px;background:repeating-linear-gradient(60deg,#0001 0 2px,transparent 2px 5px),#caff43;border-block:3px dashed #174133;color:#08382d;transform:rotate(-2deg);font:1000 clamp(14px,3.7vw,34px)/1 Arial;padding:12px 0;box-shadow:0 5px #06372e}
+.s6band b{background:#102d2b;color:#ffdf32;padding:10px 6px;font-size:.62em;border-inline:4px solid silver}
+.s6led{overflow:hidden;margin:26px auto 16px;background:#031913;border:4px solid #173a34;border-radius:12px;color:#caff53;padding:12px 0 6px;box-shadow:0 4px #021813;max-width:1040px}
+.s6led>div{display:flex;width:max-content;animation:s6roll 85s linear infinite;color:#caff53;font:bold 22px/1.6 monospace;text-shadow:0 0 8px #baff4650;white-space:nowrap;background:radial-gradient(#caff53 1.3px,transparent 1.6px) 0 0/3px 3px;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes s6roll{to{transform:translateX(-50%)}}
+.s6led aside{display:flex;align-items:center;gap:10px;padding:0 10px;height:clamp(58px,10vw,102px)}
+.s6led aside:before,.s6led aside:after{content:"";height:90%;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle,#333 14%,#101010 16%,#414948 45%,#111 47% 56%,#677 59%,#152421 63%);transform:scale(var(--kick,1))}
+.s6led svg{flex:1;min-width:0;height:88%}
+#gallery .gal-grid{gap:18px;padding:16px;background:repeating-linear-gradient(30deg,#073e35 0 8px,#0b493d 8px 10px);border-radius:14px}
+#gallery .gal-item{border:5px solid white;border-bottom:12px solid #ffe54d;border-radius:1px;transform:rotate(-2deg);box-shadow:4px 6px #02171370}
+#gallery .gal-item:nth-child(even){transform:rotate(2deg);border-bottom-color:#91dbff}
+#gallery .gal-item:is(:hover,:focus-visible){transform:rotate(0) scale(1.04);z-index:2}
+.s6ink{display:block;width:156px;height:42px;margin:0 auto;stroke:#129c76;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:540;stroke-dashoffset:540;transition:stroke-dashoffset 1.8s}
+.s6ink.on{stroke-dashoffset:0}
+#spin27 i{z-index:0;touch-action:none;cursor:grab}
+#spin27 :is(output,b,div){position:relative;z-index:1}
+#spin27 .s6tip{color:#ceff5c;font-size:12px;margin-top:10px;width:65%}
+#s6pass{padding:12px;background:#ebfad2;border-radius:12px;color:#07382d;font-size:14px}
+#s6pass a{display:inline-block;background:#093c32;color:white;padding:12px;border-radius:25px;font-weight:bold}
+#s6pass img{width:150px;max-width:100%;display:block;margin:12px auto}
+#s6now{margin:14px auto;padding:14px;max-width:650px;text-align:left;color:white;background:#052d29;border-radius:12px;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+#s6now b{color:#caff43;font:900 16px Arial;display:block}
+#s6now small{display:block;font-size:12px;color:#a6eaff}
+.s6crowd{position:relative;overflow:hidden;background:linear-gradient(#ffbd65,#f87955);height:145px;text-align:center;color:#112e28;font:1000 clamp(18px,4vw,36px)/2 Arial}
+.s6crowd svg{position:absolute;bottom:0;left:0;width:100%;height:76px}
+.s6crowd.on svg{animation:s6hop .36s 5 alternate}
+.s6crowd i{position:absolute;top:-15px;height:12px;width:6px}
+.s6crowd.on i{animation:s6rain 2s both}
+@keyframes s6hop{to{transform:translateY(9px)}}
+@keyframes s6rain{to{transform:translate(28px,175px) rotate(540deg)}}
+.fest-stop :is(.s6light i,.s6led>div,.s6crowd *),.fest-stop .s6light:before,.fest-stop .s6light:after{animation-play-state:paused!important}
+.fest-stop .s6ink,.fest-stop #spin27 i{stroke-dashoffset:0;transition:none}
+@media(prefers-reduced-motion:reduce){.s6light:before,.s6light:after,.s6light i,.s6led>div,.s6crowd *{animation:none!important}.s6ink{stroke-dashoffset:0;transition:none}}
+</style>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),el=(cls,html='')=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d},rnd=()=>Math.random()*100;
+const lights=el('s6light');lights.setAttribute('aria-hidden','true');$('#hero').prepend(lights);
+function speckle(parent,n){for(let j=0;j<n;j++){const dot=document.createElement('i');dot.style.cssText='left:'+rnd()+'%;animation-delay:'+ (parent===lights?-rnd()/16:rnd()/80)+'s;'+(parent===lights?'top:'+rnd()+'%':'background:'+['#baff42','#8ceaff','#ffec47','#fff'][j%4]);parent.append(dot)}}
+speckle(lights,19);
+const rows=all('.tt-day .tt-row').map(r=>({r,name:r.querySelector('.tt-name').textContent.trim(),time:r.querySelector('.tt-time').textContent.trim(),day:r.closest('#ks-sat')?13:14}));
+const band=el('s6band','03.13 SAT <b>YASUOKA 27</b> 03.14 SUN'),led=el('s6led','<aside><svg viewBox="0 0 600 90" preserveAspectRatio="none"><path stroke="#81dcff" stroke-width="4" fill="none"/></svg></aside><div></div>');led.setAttribute('aria-hidden','true');
+$('.ks-daylinks').before(band,led);
+let names=rows.map(x=>'　＋　'+x.name).join('');led.lastChild.textContent=names+names;
+let frame=0,visible=true;function pulse(){frame=0;const off=document.documentElement.classList.contains('fest-stop')||matchMedia('(prefers-reduced-motion: reduce)').matches;if(!visible||off&&led.querySelector('path').hasAttribute('d'))return;
+let p=scrollY/42,d='';for(let i=0;i<=120;i++){let v=Math.sin(i*.84+p)*Math.cos(i*.13+p*.31)*Math.sin(i*Math.PI/120);d+=(i?'L':'M')+i*5+' '+(45+v*41).toFixed(1)}
+led.querySelector('path').setAttribute('d',d);led.style.setProperty('--kick',.94+.09*Math.sin(p))}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)pulse()}).observe(led);addEventListener('scroll',()=>{if(visible&&!frame)frame=requestAnimationFrame(pulse)},{passive:true});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}));
+for(let s of ['#lineup','#gallery','#marche']){let h=$(s+' h2')||$(s+' .s-title');if(!h)continue;h.insertAdjacentHTML('afterend','<svg aria-hidden="true" class="s6ink" viewBox="0 0 160 46"><path d="M8 30L16 6 22 32 3 15 32 15 8 30 M42 29Q70 9 112 24L96 11M112 24L94 31 M133 33V9L154 4V26Q139 36 144 24L154 22M133 31Q114 44 123 30Z"/></svg>');obs.observe(h.nextElementSibling)}
+const crowd=el('s6crowd','THANK YOU, YASUOKA!<svg aria-hidden="true"></svg>');$('footer').before(crowd);
+function fans(){let n=Math.ceil(innerWidth/36);crowd.firstElementChild.innerHTML=Array.from({length:n},(_,i)=>'<g fill="#082a25" transform="translate('+i*36+' '+(i*17%22)+')"><circle cx="18" cy="29" r="10"/><path d="M0 82L6 37L-5 6L1 4L15 38H22L39 0L44 4L32 40L37 82Z"/></g>').join('')}
+fans();addEventListener('resize',fans);speckle(crowd,52);obs.observe(crowd);
+window.addEventListener('load',()=>{let disc=$('#spin27 i');if(!disc)return;
+$('#spin27').append(el('s6tip','レコードを左右に動かして出演者をチェック'));
+let start=null;disc.onpointerdown=e=>{disc.setPointerCapture(e.pointerId);start=e.clientX};
+disc.onpointermove=e=>{if(start!==null)disc.style.rotate=(e.clientX-start)*1.6+'deg'};
+disc.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>16)all('#spin27 button')[e.clientX>start?1:0].click();disc.style.rotate='';start=null};
+disc.onpointercancel=()=>{start=null;disc.style.rotate=''}});
+
+const pass=el('');pass.id='s6pass';$('#k4-list').before(pass);
+function draw(){
+const chosen=rows.filter(x=>x.r.querySelector('.k4-save[aria-pressed=true]'));
+pass.textContent='MY FESTIVAL PASS　出演者の☆を押すと、自分の出演予定表を画像で保存できます。';
+if(!chosen.length)return;
+pass.textContent='MY FESTIVAL PASS　出演者 '+chosen.length+'組';
+for(let j=0;j<chosen.length;j+=10){
+let c=document.createElement('canvas');c.width=1080;c.height=1920;let g=c.getContext('2d');
+function rect(color,x,y,w,h){g.fillStyle=color;g.fillRect(x,y,w,h)}
+function text(t,x,y,size,color='#fff',width=940){g.fillStyle=color;g.font='900 '+size+'px "Noto Sans JP",sans-serif';g.fillText(t,x,y,width)}
+const ink='#062f29',lime='#caff48',blue='#88e2ff';
+rect(ink,0,0,1080,1920);rect(lime,0,0,1080,125);text('KAOSUYA STREET    /    MUSIC FESTIVAL',60,84,46,ink);
+text('MY FESTIVAL',60,265,132);text('PASS',60,405,150,blue);text('2027   /   03.13 + 14',510,394,46,lime,508);
+text('下関市安岡地区公園   /   音楽ステージ',60,493,46);
+chosen.slice(j,j+10).forEach((x,i)=>{let y=553+i*115;rect('#326358',60,y,960,3);text('3.'+x.day,60,y+68,43,x.day===13?lime:blue);text(x.time,192,y+68,38,'white',138);text(x.name,357,y+68,48,'white',660)});
+rect(blue,0,1720,1080,200);text('FREE ENTRY   /   入場無料',60,1801,55,ink);text('記念用・時刻は予定   /   kaosuya.yamanisi.co.jp',60,1873,35,ink,845);text((j/10+1)+'/'+Math.ceil(chosen.length/10),925,1869,32,ink);
+let img=new Image();img.src=c.toDataURL();img.alt='お気に入りの出演予定表 '+(j/10+1);const a=document.createElement('a');a.href=img.src;a.download='安岡フェスパス'+(j/10+1)+'.png';a.textContent='画像を保存 '+(j/10+1)+' / '+Math.ceil(chosen.length/10);pass.append(img,a)}
+}
+new MutationObserver(draw).observe($('#k4-list'),{childList:true});
+const now=el('');now.id='s6now';now.hidden=true;$('.ks-ticket').before(now);
+function schedule(){
+const date=new Date(Date.now()+32400000),day=date.getUTCDate(),m=date.getUTCHours()*60+date.getUTCMinutes();
+if(date.getUTCFullYear()!==2027||date.getUTCMonth()!==2||![13,14].includes(day)){now.hidden=true;$('.ks-ticket').style.removeProperty('display');$('.k4-caption').style.removeProperty('display');return}
+now.hidden=false;for(let s of ['.ks-ticket','.k4-caption'])$(s).style.setProperty('display','none','important');
+const groups=[];for(let x of rows.filter(x=>x.day===day)){if(x.time==='続いて'){groups[groups.length-1].label+=' → 続いて '+x.name;continue}let [h,t]=x.time.split(':').map(Number);groups.push({at:h*60+t,label:x.time+'　'+x.name})}
+let active=groups.filter(x=>x.at<=m).pop(),next=groups.find(x=>x.at>m);
+let key=day+'-'+m;if(now.dataset.slot===key)return;now.dataset.slot=key;now.replaceChildren();function line(title,label){let b=document.createElement('b');b.textContent=title;now.append(b,label)}
+if(m>=960)line('DAY '+(day-12)+'  /  FINISH',day===13?'本日の予定は終了。明日は10時から！':'安岡で、また会おう。');
+else{if(active)line('NOW ON STAGE',active.label);if(next)line('UP NEXT',next.label)}
+let note=document.createElement('small');note.textContent='日本時間の予定に基づく表示です。進行により前後します。';now.append(note);let link=document.createElement('button');link.type='button';link.textContent='地図・記念画像を見る';link.style.cssText='background:#ffdf32;color:#07382d;padding:12px 16px;border-radius:28px;font-weight:bold;margin-top:8px;cursor:pointer';link.onclick=()=>$('.k4-hit').click();now.append(link)}
+schedule();setInterval(schedule,15000);document.addEventListener('visibilitychange',schedule);
+})();
+</script>
 </body>
 </html>
