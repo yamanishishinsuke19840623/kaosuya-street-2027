@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script async id="qr-lib" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* ===== ROOT & RESET ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -928,6 +928,63 @@ html:not(.fest-stop) #k4-pass[open]{animation:k4turn .44s ease-out}
 .k4-poster header{box-shadow:none}
 .k4-live img{object-position:50% 48%}
 
+</style><style id="mobile-fixes">
+#hero .ks-ticket .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:260px;margin:6px auto 0}
+#hero .ks-ticket .cd-num{font-variant-numeric:tabular-nums}
+.k4-modal{overscroll-behavior:contain}
+body:has(.k4-modal[open]){overflow:hidden}
+@media(max-width:768px){
+ #access .s-title{font-size:clamp(23px,7.4vw,34px)!important}
+ #access .fade-in[style*="grid-template-columns"]>div:first-child{order:2}
+ #access iframe{height:245px}
+ #lineup .tt-name,.k4-entry a,.k4-modal p,.s-sub,.shop-name{text-wrap:balance}
+ #lineup .tt-grid,#shop-grid,#access .fade-in{opacity:1;transform:none;filter:none}
+ #lineup,#marche,#access,#pop{scroll-margin-top:0}
+ #hd{display:none!important}
+ html{scroll-padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+ .sp-nav{display:grid;grid-template-columns:1fr 1.5fr 1fr .9fr minmax(46px,auto);align-items:stretch}
+ .sp-nav a,.sp-nav a:nth-child(2){color:white;font-size:clamp(11px,3vw,14px);white-space:nowrap}
+ .sp-nav a[aria-current=location]{color:#ffdf30;box-shadow:inset 0 3px #ffdf30}
+ .sp-nav .k4-open{min-width:46px;padding:0 4px}
+ #lineup,#marche,#access{padding:42px 16px 52px!important}
+ .tt-row,.shop-card,.tt-day{scroll-margin-top:14px}
+ .ks-daylinks{gap:7px;margin-bottom:16px}
+ .ks-daylinks a{font-size:clamp(13px,3.7vw,18px);gap:4px;white-space:nowrap}
+ #hero .h-cta{display:grid;grid-template-columns:1.26fr 1.15fr .95fr;gap:5px;width:min(100%,480px)}
+ #hero .h-cta .pb{padding:14px 0;font-size:clamp(12px,3.4vw,16px);white-space:nowrap}
+ #hero .k4-caption{font-size:clamp(11px,3vw,13px);line-height:1.55;text-wrap:balance}
+ #hero .ks-ticket .ks-stub{padding:4px 7px}
+ .k4-close{position:sticky;top:0;z-index:3;min-height:42px}
+ .k4-modal>div{padding:15px}
+ .k4-modal h2{font-size:clamp(17px,5vw,22px);line-height:42px}
+ .k4-save{width:42px;height:42px}
+ .tt-row{grid-template-columns:46px minmax(0,1fr) 42px}
+ .shop-filters button,.k4-open,.fest-show button,.ks-pause{min-height:44px}
+ .shop-card,.tt-name{min-width:0;overflow-wrap:anywhere}
+ #shop-grid .shop-card:target{outline-offset:1px}
+ #movie .fade-in[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ .k4-food p{text-wrap:balance}
+ .k4-day a{display:inline-flex;min-height:40px;align-items:center}
+ .k4-poster{padding:17px 12px}
+ .k4-poster header strong{font-size:clamp(22px,7vw,40px)}
+ .k4-tools{gap:7px}
+ .k4-entry button{min-height:44px;white-space:nowrap}
+ .k4-modal .k4-maplink{display:block}
+ .k4-modal .k4-maplink+br{display:none}
+}
+@media(max-width:379px){
+ #lineup .tt-name{font-size:14px}
+ #lineup .tt-row{padding:9px 7px!important;gap:2px 4px}
+ .k4-entry{font-size:13px;gap:4px}
+ #shop-grid.shop-grid{grid-template-columns:minmax(0,1fr)}
+ .ks-daylinks a{font-size:12px}
+ .ks-daylinks a:after{display:none}
+ #hero .k4-caption{max-width:255px}
+ .k4-tools{font-size:12px}
+ .k4-tools .k4-open{padding:10px}
+ .k4-poster .k4-sticker{font-size:10px;padding:5px}
+ .k4-food .k4-sticker{top:1%}
+}
 </style></head>
 <body>
 
@@ -1032,7 +1089,7 @@ html:not(.fest-stop) #k4-pass[open]{animation:k4turn .44s ease-out}
     <div class="cd-box"><span class="cd-num" id="cd-m">—</span><span class="cd-lbl">分</span></div>
     <div class="cd-box"><span class="cd-num" id="cd-s">—</span><span class="cd-lbl">秒</span></div>
   </div>
-  </div><div class="ks-stub">2027<br>3.13–14<small>No. 008</small></div></div><p class="k4-caption">タップで会場マップ・記念画像を表示　｜　チケット不要</p><div id="h-typing" hidden></div>
+  </div><div class="ks-stub">2027<br>3.13–14<small>No. 008</small></div></div><p class="k4-caption">タップで地図・記念画像を表示（入場券不要）</p><div id="h-typing" hidden></div>
 </section>
 
 <!-- ===== 見どころ（会場の写真） ===== -->
@@ -1914,7 +1971,7 @@ tyLoop();
 /* ===== FADE IN ===== */
 var obs = new IntersectionObserver(function(entries) {
   entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
+}, { threshold: 0.01 });
 document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
 
 /* ===== COUNT UP ===== */
@@ -2072,6 +2129,7 @@ function launchConf() {
   if (!cfcOn) { cfcOn = true; animConf(); }
 }
 function animConf() {
+  if(window.scrollY>48){cfcCtx.clearRect(0,0,cfcEl.width,cfcEl.height);pieces=[];cfcOn=false;return}
   if(document.documentElement.classList.contains('fest-stop')){cfcCtx.clearRect(0,0,cfcEl.width,cfcEl.height);pieces=[];cfcOn=false;return}
   cfcCtx.clearRect(0,0,cfcEl.width,cfcEl.height);
   pieces = pieces.filter(function(p) { return p.y < cfcEl.height+20; });
@@ -2292,7 +2350,8 @@ function sFB(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encod
 function sTH(){window.open('https://www.threads.net/intent/post?text='+encodeURIComponent(stxt+' '+surl),'_blank')}
 
 /* ===== QR ===== */
-try{new QRCode(document.getElementById('qr-wrap'),{text:surl,width:110,height:110,colorDark:'#0D0D1A',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+function renderPageQR(){try{new QRCode(document.getElementById('qr-wrap'),{text:surl,width:110,height:110,colorDark:'#0D0D1A',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M});}catch(e){}}
+if(window.QRCode)renderPageQR();else document.getElementById('qr-lib').addEventListener('load',renderPageQR,{once:true});
 
 /* ===== GAS JSONP: 協賛企業一覧 + 残枠読み込み ===== */
 function ksCallback(d) {
@@ -2589,5 +2648,10 @@ function showList(){
 }
 all('.k4-open').forEach(b=>b.onclick=()=>{showList();mine.showModal()});refresh()
 })();
+</script><script>
+(()=>{const links=Array.from(document.querySelectorAll('.sp-nav a')),targets=links.map(a=>document.querySelector(a.hash));let busy=false;
+function update(){busy=false;let active=-1;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=innerHeight*.31)active=i});if(active===3&&targets[3].getBoundingClientRect().bottom<0)active=-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+function schedule(){if(!busy){requestAnimationFrame(update);busy=true}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update()})();
 </script></body>
 </html>
