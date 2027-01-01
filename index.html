@@ -2710,5 +2710,36 @@ all('.k4-open').forEach(b=>b.onclick=()=>{showList();mine.showModal()});refresh(
 function update(){busy=false;let active=-1;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=innerHeight*.31)active=i});if(active===3&&targets[3].getBoundingClientRect().bottom<0)active=-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 function schedule(){if(!busy){requestAnimationFrame(update);busy=true}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update()})();
-</script></body>
+</script><style>
+#spin27{position:relative;isolation:isolate;overflow:hidden;text-align:left;max-width:1040px;margin:24px auto;background:#052b29;color:white;border-radius:18px;padding:clamp(18px,4vw,46px);box-shadow:0 6px #a8dc39;font-weight:900}
+#spin27:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032423 2%,#042325c9 56%,#05323955),var(--ph) center/cover;z-index:-2}
+#spin27 i{position:absolute;right:-4%;top:50%;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 1%,#043c35 1.2% 2%,#ffdf37 2.2% 16%,transparent 16.3%),repeating-radial-gradient(circle,#fff2 0 1px,transparent 1px 5px),conic-gradient(#08181a,#345357,#061518,#071817,#445e59,#08181a);box-shadow:0 0 0 3px #8ce8ff;transform:translateY(-50%) rotate(var(--turn));transition:transform .65s;z-index:-1}
+#spin27 i:after{content:"KAOSUYA";position:absolute;top:42%;width:100%;text-align:center;color:#042425;font:bold clamp(8px,1vw,14px) Arial}
+#spin27 b{display:inline-block;background:#cbff39;transform:rotate(-3deg);font:1000 15px Arial;color:#092524;padding:6px 12px;letter-spacing:.07em}
+#spin27 output{display:block;width:65%;margin:22px 0 14px;font-size:15px;color:#9deaff}
+#spin27 strong{display:block;color:white;font-size:clamp(24px,3vw,44px);line-height:1.2;overflow-wrap:anywhere;margin:7px 0;text-wrap:balance}
+#spin27>div{display:flex;align-items:center;gap:8px;background:none;padding:0;margin:0}
+#spin27 button,#spin27 a{display:grid;place-items:center;background:#fff;color:#073433;border:0;border-radius:30px;height:46px;min-width:46px;cursor:pointer;font:bold 21px Arial;text-decoration:none}
+#spin27 a{font:inherit;font-size:14px;background:#ffde39;padding:0 14px}
+#spin27 :is(button,a):hover{background:#90e6ff}
+@media(max-width:650px){#spin27 i{width:150px;top:32px;right:-38px}#spin27 output{width:100%;margin-top:60px;font-size:13px}#spin27 strong{font-size:22px}#spin27 a{font-size:13px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){#spin27 i{transition:none}}
+</style>
+<script>
+window.addEventListener('load',()=>{
+const rows=[...document.querySelectorAll('.tt-day .tt-row')].filter(r=>r.id&&r.querySelector('.tt-name')),poster=document.querySelector('.k4-poster');
+if(!poster||!rows.length)return;
+const box=document.createElement('div');box.id='spin27';poster.before(box);
+box.innerHTML='<b>ARTIST SPIN</b><i aria-hidden="true"></i><output aria-live="polite"></output><div><button type="button" aria-label="前の出演者">←</button><button type="button" aria-label="次の出演者">→</button><a>出演枠を見る</a></div>';
+let pos=0;
+function show(step){
+pos+=step;const idx=(pos%rows.length+rows.length)%rows.length,r=rows[idx],day=r.closest('.tt-day'),o=box.querySelector('output'),name=document.createElement('strong');
+box.style.setProperty('--ph','url("'+day.querySelector('img').src+'")');box.style.setProperty('--turn',pos*360+'deg');
+name.textContent=r.querySelector('.tt-name').textContent;
+o.replaceChildren((day.id==='ks-sat'?'3.13 SAT':'3.14 SUN')+'  /  '+r.querySelector('.tt-time').textContent+'   •   '+(idx+1)+' / '+rows.length,name,r.querySelector('.tt-genre')?.textContent||'');
+box.querySelector('a').href='#'+r.id}
+box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i?1:-1));show(0)
+})
+</script>
+</body>
 </html>
