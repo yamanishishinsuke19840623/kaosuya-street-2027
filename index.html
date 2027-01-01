@@ -1183,7 +1183,7 @@ button,[role=button]{cursor:pointer}
 <div class="tt-day tt-sun" id="ks-sun"><figure class="ks-bill"><img class="tt-ph" src="photos/stage-3.webp" width="1200" height="525" loading="lazy" alt="ステージに下げた段ボールの手書き文字「カオスやストリート」"><span aria-hidden="true" class="ks-d"><small>DAY 02</small>3.14</span><span aria-hidden="true" class="ks-city">YASUOKA LIVE</span></figure><h3>3月14日（日）13組</h3><div class="tt-row"><span class="tt-time">10:00</span><span class="tt-name">サラス</span><span class="tt-genre">若者バンド</span></div>
 <div class="tt-row"><span class="tt-time">続いて</span><span class="tt-name">FRAGMENT NOVA</span><span class="tt-genre">バンド</span></div>
 <div class="tt-row"><span class="tt-time">10:25</span><span class="tt-name">馬関連平家太鼓吉見教室</span><span class="tt-genre">平家太鼓</span></div>
-<div class="tt-row"><span class="tt-time">11:00</span><span class="tt-name">Zing Studio</span><span class="tt-genre">ダンス</span></div>
+<div class="tt-row"><span class="tt-time">11:00</span><span class="tt-name">ZING STUDIO</span><span class="tt-genre">ダンス</span></div>
 <div class="tt-row"><span class="tt-time">11:45</span><span class="tt-name">フラ ハーラウ プメハナ ピカケ</span><span class="tt-genre">フラ</span></div>
 <div class="tt-row"><span class="tt-time">12:10</span><span class="tt-name">よさこいダンスサークル震</span><span class="tt-genre">よさこい</span></div>
 <div class="tt-row"><span class="tt-time">12:35</span><span class="tt-name">弦楽アンサンブル HAON</span><span class="tt-genre">弦楽アンサンブル</span></div>
@@ -2667,7 +2667,7 @@ $('.k4-hit').onclick=()=>{
 };
 $('.k4-maplink').onclick=()=>pass.close();
 const list=[],key='kaosuya-2027-favorites-v1';let saved=new Set(),ok=true;
-try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'));const renamed={"shop-水産大学校 水の生き物研究部": "shop-水産大 水の生き物研究部 アクラス部", "shop-Rose Factory": "shop-Rose Factory(ローズファクトリー)", "sun-ZING STUDIO": "sun-Zing Studio", "sun-FRAGMENT NOVA（フラグメント ノヴァ）": "sun-FRAGMENT NOVA"};saved=new Set([...saved].map(id=>renamed[id]||id))}catch{ok=false}
+try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'));const renamed={"shop-水産大学校 水の生き物研究部": "shop-水産大 水の生き物研究部 アクラス部", "shop-Rose Factory": "shop-Rose Factory(ローズファクトリー)", "sun-Zing Studio": "sun-ZING STUDIO", "sun-FRAGMENT NOVA（フラグメント ノヴァ）": "sun-FRAGMENT NOVA"};saved=new Set([...saved].map(id=>renamed[id]||id))}catch{ok=false}
 function add(row,day,shop,idx){
  const name=row.querySelector(shop?'.shop-name':'.tt-name').textContent.trim(),time=shop?'':row.querySelector('.tt-time').textContent.trim(),id=(shop?'shop':day)+'-'+name;
  const b=document.createElement('button');b.type='button';b.className='k4-save';b.setAttribute('aria-label',name+'のお気に入り');b.onclick=()=>toggle(id);
